@@ -44,6 +44,9 @@
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   color: var(--color-muted);
   padding: 10px 12px;
@@ -194,6 +197,7 @@
 
 @media (max-width: 1100px) {
   .top-nav {
+    position: static;
     grid-template-columns: 1fr;
     align-items: stretch;
     padding: var(--space-md) 0;
@@ -201,8 +205,7 @@
 
   .nav-links {
     justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: var(--space-xs);
+    flex-wrap: wrap;
   }
 
   .sidebar-footer,
@@ -210,13 +213,25 @@
     justify-content: flex-start;
   }
 
-  .topbar,
-  .hero-grid,
-  .stats-grid,
-  .feature-grid,
-  .content-grid,
-  .resource-grid {
+  .topbar {
     grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
+  }
+
+  .stats-grid,
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  }
+
+  .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -235,21 +250,53 @@
   }
 
   .topbar h2 {
-    font-size: 40px;
+    font-size: clamp(2rem, 8vw, 2.5rem);
     line-height: 1.12;
   }
 
-  .topbar-actions,
-  .sidebar-footer {
+  .top-nav {
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--space-xs);
+    padding: 0;
+  }
+
+  .nav-links a {
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .hero-grid,
+  .stats-grid,
+  .feature-grid,
+  .content-grid,
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-actions {
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-xs);
   }
 
-  .sidebar-footer .github-status-pill,
-  .sidebar-footer .ghost-button {
-    width: 100%;
+  .sidebar-footer {
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .sidebar-footer .github-status-pill {
+    flex: 1 1 150px;
     justify-content: center;
-    text-align: center;
+  }
+
+  .sidebar-footer .ghost-button {
+    flex: 0 0 auto;
   }
 }

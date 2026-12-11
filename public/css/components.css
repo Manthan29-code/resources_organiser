@@ -409,18 +409,34 @@
 .modal--wide {
   width: min(880px, calc(100vw - 32px));
   max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
 }
 
 .form-row-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
+}
+
+.modal-form,
+.modal-header,
+.form-row-2,
+.editor-container-shell,
+.editor-header-bar,
+.modal-actions {
+  min-width: 0;
 }
 
 .editor-container-shell {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+}
+
+#toastui-note-editor {
+  width: 100%;
+  min-width: 0;
 }
 
 .editor-header-bar {
@@ -444,6 +460,9 @@
 
 /* Toast UI Editor Overrides to match theme */
 .toastui-editor-defaultUI {
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid var(--color-hairline) !important;
   border-radius: var(--radius-md) !important;
   font-family: var(--font-sans) !important;
@@ -451,8 +470,20 @@
 }
 
 .toastui-editor-toolbar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
   background: var(--color-surface-soft) !important;
   border-bottom: 1px solid var(--color-hairline) !important;
+}
+
+.toastui-editor-defaultUI-toolbar,
+.toastui-editor-main,
+.toastui-editor-main-container,
+.toastui-editor-ww-container {
+  min-width: 0;
 }
 
 .toastui-editor-mode-switch {
@@ -744,14 +775,18 @@
   .modal-actions .ghost-button,
   .hero-card .primary-button,
   .hero-card .ghost-button,
-  .empty-state .primary-button,
-  .icon-button {
+  .empty-state .primary-button {
     width: 100%;
   }
 
   .modal-header {
     margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) 0;
     padding: var(--space-lg);
+  }
+
+  .toastui-editor-toolbar-icons {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   /* Card footer and button row on mobile/phone screens */
@@ -795,11 +830,10 @@
   .card-footer .danger-button,
   .card-footer .btn-view-note {
     flex: 1 1 0% !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    max-height: 38px !important;
+    min-width: 44px !important;
+    height: auto !important;
+    min-height: 44px !important;
+    max-height: none !important;
     padding: 0 8px !important;
     font-size: 13px !important;
     font-weight: 500 !important;
@@ -827,8 +861,8 @@
 
   .note-detail-actions-bar button {
     flex: 1 1 calc(50% - 4px);
-    height: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -226,12 +226,11 @@ export function renderNotes(store) {
   const filtered = notes.filter((note) => noteMatchesSearch(note, store.search));
 
   if (!filtered.length) {
-    return createEmptyState("No notes found", "Save a prompt, snippet, or checklist so it stays alongside the resources.", "Add note", "note");
+    return createEmptyState("No notes found", "Save a prompt, snippet, or checklist so it stays alongside the resources.");
   }
 
   return `
     <section class="toolbar">
-      <button class="primary-button" data-open-modal="note" type="button">+ Create note</button>
       <button class="ghost-button" data-route-jump="dashboard" type="button">Back to dashboard</button>
     </section>
     <section class="note-grid">

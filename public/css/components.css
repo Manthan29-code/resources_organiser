@@ -784,9 +784,47 @@
     padding: var(--space-lg);
   }
 
-  .toastui-editor-toolbar-icons {
+  .toastui-editor-defaultUI .toastui-editor-toolbar-icons {
+    width: 44px;
+    height: 44px;
     min-width: 44px;
     min-height: 44px;
+    padding: 8px;
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+
+  .toastui-editor-defaultUI-toolbar {
+    width: max-content;
+    min-width: max-content;
+    flex-wrap: nowrap;
+  }
+
+  .toastui-editor-toolbar-group:has(.toastui-editor-dropdown-toolbar) {
+    display: contents !important;
+  }
+
+  .toastui-editor-toolbar-group:has(.toastui-editor-dropdown-toolbar) > .more {
+    display: none !important;
+  }
+
+  .toastui-editor-dropdown-toolbar {
+    position: static;
+    display: flex !important;
+    width: max-content;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .toastui-editor-toolbar::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .toastui-editor-toolbar::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
   }
 
   /* Card footer and button row on mobile/phone screens */
